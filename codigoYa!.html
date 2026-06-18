@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodigoYa! — Desarrollo simplificado</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: linear-gradient(135deg, rgb(255, 255, 255), rgb(255, 255, 255));
+      --surface: #fffbfb;
+      --surface2: #f8f4f4;
+      --surface3: #f6f4f4;
+      --border: rgba(250, 243, 243, 0.06);
+      --border2: rgba(251, 247, 247, 0.12);
+      --text: #151515;
+      --text2: #5B6E8C;
+      --text3: #8A9BB0;
+      --brand: rgb(234, 4, 78);
+      --brand-l: #EFF6FF;
+      --brand-d: rgb(234, 4, 78);
+      --brand-grad: linear-gradient(135deg, rgb(234, 4, 78), rgb(234, 4, 78));
+      --accent: #F59E0B;
+      --accent-l: #FFFBEB;
+      --success: #10B981;
+      --success-l: #ECFDF5;
+      --danger: #EF4444;
+      --danger-l: #FEF2F2;
+      --warning: #D97706;
+      --warning-l: #FFFBEB;
+      --warn-star: #FBBF24;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgb(16, 1, 1);
+      --shadow-md: 0 4px 12px rgb(10, 0, 0);
+      --shadow-lg: 0 8px 24px rgb(13, 0, 0);
+      --transition: all .2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        url("https://www.tuproyectodevida.pe/wp-content/uploads/2023/01/carrera-programador-sistemas-1200x628.jpg"),
+        url("https://www.hubspot.com/hubfs/media/desarrrolloweb.jpeg");
+      background-repeat: no-repeat;
+
+      background-position: 125% center;
+      background-attachment: fixed;
+
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      background: rgb(255, 255, 255);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--brand-grad);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-name {
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    .region-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text2);
+      background: var(--surface2);
+      padding: 6px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green {
+      background: #10B981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, .2);
+    }
+
+    .dot-red {
+      background: #EF4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, .2);
+    }
+
+    .dot-pulse {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.8);
+      }
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 800px;
+      margin-left: 80px;
+      padding: 2rem 1.5rem 3rem;
+    }
+
+    /* TABS MEJORADOS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text2);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab i {
+      font-size: 16px;
+    }
+
+    .tab.active {
+      background: var(--brand);
+      color: white;
+      box-shadow: var(--shadow-sm);
+      transform: scale(1.02);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn .3s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CARDS ELEGANTES */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      font-size: 20px;
+      color: var(--brand);
+    }
+
+    /* FORMULARIOS MODERNOS */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+
+    input,
+    select,
+    textarea {
+      font-size: 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border2);
+      padding: 10px 14px;
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      outline: none;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+    }
+
+    /* BUTTONS MEJORADOS */
+    .btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: var(--surface2);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--brand-grad);
+      color: #fff;
+      border: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, red 0%, #eb2525 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      background: var(--danger-l);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* BADGES ESTILIZADOS */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .badge-success {
+      background: var(--success-l);
+      color: var(--success);
+    }
+
+    .badge-warning {
+      background: var(--warning-l);
+      color: var(--warning);
+    }
+
+    .badge-info {
+      background: var(--brand-l);
+      color: var(--brand);
+    }
+
+    .badge-danger {
+      background: var(--danger-l);
+      color: var(--danger);
+    }
+
+    .badge-accent {
+      background: var(--accent-l);
+      color: #B45309;
+    }
+
+    /* WORKER CARDS MODERNAS */
+    .worker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .worker-card:hover {
+      border-color: var(--brand);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .worker-card.selected {
+      border: 2px solid var(--brand);
+      background: linear-gradient(135deg, var(--brand-l) 0%, #FFFFFF 100%);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+    }
+
+    .worker-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--brand-l) 0%, #EFF6FF 100%);
+      color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .av-blue {
+      background: linear-gradient(135deg, #DBEAFE 0%, #EFF6FF 100%);
+      color: #1E40AF;
+    }
+
+    .av-teal {
+      background: linear-gradient(135deg, #CCFBF1 0%, #F0FDFA 100%);
+      color: #0F766E;
+    }
+
+    .av-amber {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+      color: #92400E;
+    }
+
+    .av-purple {
+      background: linear-gradient(135deg, #EDE9FE 0%, #F5F3FF 100%);
+      color: #5B21B6;
+    }
+
+    .av-pink {
+      background: linear-gradient(135deg, #FCE7F3 0%, #FDF2F8 100%);
+      color: #9D174D;
+    }
+
+    .worker-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .worker-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .worker-trade {
+      font-size: 12px;
+      color: var(--text2);
+      margin-bottom: 6px;
+    }
+
+    .worker-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .stars {
+      color: var(--warn-star);
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .stars-sm {
+      color: var(--warn-star);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .rating-n {
+      font-size: 12px;
+      color: var(--text2);
+      font-weight: 500;
+    }
+
+    /* JOB ITEMS */
+    .jobs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .job-item {
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition);
+      border: 1px solid var(--border);
+    }
+
+    .job-item:hover {
+      background: var(--surface);
+      transform: translateX(2px);
+    }
+
+    .job-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .job-meta {
+      font-size: 11px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    /* MUTEX BOX DESTACADO */
+    .mutex-box {
+      background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mutex-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .mutex-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .mutex-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mutex-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text3);
+      text-transform: uppercase;
+    }
+
+    .mutex-queue {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 32px;
+      align-items: center;
+    }
+
+    .q-item {
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .q-write {
+      background: linear-gradient(135deg, var(--accent-l) 0%, #FFF7ED 100%);
+      border-color: var(--accent);
+      color: #B45309;
+    }
+
+    .q-read {
+      background: linear-gradient(135deg, var(--brand-l) 0%, #EFF6FF 100%);
+      border-color: var(--brand);
+      color: var(--brand-d);
+    }
+
+    .op-log {
+      font-size: 11px;
+      color: var(--text2);
+      max-height: 100px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: 'SF Mono', monospace;
+      line-height: 1.6;
+    }
+
+    /* STATS */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .stat:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* HIRE SECTION */
+    .hire-section {
+      background: linear-gradient(135deg, var(--brand-l) 0%, #FFFFFF 100%);
+      border: 2px solid var(--brand);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hire-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand-d);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SEARCH */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-wrap i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .search-wrap input {
+      padding-left: 42px;
+      border-radius: 40px;
+      background: var(--surface);
+    }
+
+    /* FILTER CHIPS */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+
+    .filter-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      text-transform: uppercase;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--border2);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text2);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chip.active {
+      background: var(--brand-grad);
+      color: white;
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-bg.show {
+      display: flex;
+      animation: fadeIn .2s ease;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--border2);
+      box-shadow: var(--shadow-lg);
+      animation: slideUp .3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .star-btn {
+      padding: 8px 16px;
+      border-radius: 40px;
+      border: 1px solid var(--border2);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .star-btn.selected {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+      border-color: var(--warn-star);
+      color: #B45309;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      z-index: 300;
+      max-width: 360px;
+      box-shadow: var(--shadow-lg);
+      animation: slideInRight .3s ease;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .toast.show {
+      display: flex;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text3);
+      font-size: 14px;
+    }
+
+    .empty i {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 12px;
+      opacity: .5;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+      margin: 1.5rem 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .stat {
+        padding: 12px;
+      }
+
+      .stat-val {
+        font-size: 22px;
+      }
+
+      .header {
+        padding: 0 1rem;
+      }
+
+      .region-indicator span:last-child {
+        display: none;
+      }
+
+      .worker-header {
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-code"></i></div>
+      <div>
+        <div class="logo-name">CodigoYa</div>
+      </div>
+    </div>
+    <div class="region-indicator" id="regionIndicator">
+      <span class="dot dot-green dot-pulse" id="regionDot"></span>
+      <span id="regionText">Región crítica: libre</span>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <div class="tabs">
+      <button class="tab active" id="tab-trabajador" onclick="switchTab('trabajador')">
+        <i class="ti ti-terminal-2"></i> Desarrollador
+      </button>
+      <button class="tab" id="tab-consumidor" onclick="switchTab('consumidor')">
+        <i class="ti ti-search"></i> Consumidor
+      </button>
+      <button class="tab" id="tab-datos" onclick="switchTab('datos')">
+        <i class="ti ti-database"></i> Área compartida
+      </button>
+    </div>
+
+    <!-- PANEL TRABAJADOR -->
+    <div class="panel active" id="panel-trabajador">
+      <div class="section-title"><i class="ti ti-user-plus"></i> Registro de desarrollador</div>
+      <div class="card">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" id="w-name" placeholder="Ej: María López">
+          </div>
+          <div class="form-group">
+            <label>Especialidad</label>
+            <select id="w-trade">
+              <option value="">Seleccionar...</option>
+              <option value="Frontend">🎨 Frontend</option>
+              <option value="Backend">⚙️ Backend</option>
+              <option value="Full Stack">🔗 Full Stack</option>
+              <option value="Mobile">📱 Mobile</option>
+              <option value="Data / ML">🤖 Data / ML</option>
+              <option value="DevOps">🛠️ DevOps</option>
+              <option value="QA / Testing">🧪 QA / Testing</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Años de experiencia</label>
+            <input type="number" id="w-exp" placeholder="0" min="0" max="50">
+          </div>
+          <div class="form-group">
+            <label>Modalidad</label>
+            <input type="text" id="w-zone" placeholder="Remoto, Presencial, Híbrido...">
+          </div>
+        </div>
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Descripción / especialidad</label>
+            <textarea id="w-desc" placeholder="Describí tu stack, proyectos destacados y experiencia..."></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="registerWorker()"><i class="ti ti-user-check"></i>
+            Registrarme</button>
+          <button class="btn" onclick="addSampleWork()"><i class="ti ti-plus"></i> Agregar proyecto demo</button>
+        </div>
+      </div>
+
+      <div id="workerProfile" style="display:none">
+        <div class="divider"></div>
+        <div class="section-title"><i class="ti ti-id-badge"></i> Mi perfil de desarrollador</div>
+        <div class="card" id="myProfileCard"></div>
+        <div class="section-title" style="margin-top:1.5rem"><i class="ti ti-code-circle"></i> Mis proyectos</div>
+        <div id="myJobsList" class="jobs-list"></div>
+      </div>
+    </div>
+
+    <!-- PANEL CONSUMIDOR -->
+    <div class="panel" id="panel-consumidor">
+      <div class="section-title"><i class="ti ti-search"></i> Buscar desarrollador</div>
+
+      <div class="search-wrap">
+        <i class="ti ti-search"></i>
+        <input type="text" id="searchInput" placeholder="Buscar por nombre o modalidad..."
+          oninput="renderConsumerList()">
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-lbl">Oficio:</span>
+        <button class="chip active" onclick="setFilter('todos',this)">Todos</button>
+        <button class="chip" onclick="setFilter('Frontend',this)">🎨 Frontend</button>
+        <button class="chip" onclick="setFilter('Backend',this)">⚙️ Backend</button>
+        <button class="chip" onclick="setFilter('Full Stack',this)">🔗 Full Stack</button>
+        <button class="chip" onclick="setFilter('Mobile',this)">📱 Mobile</button>
+        <button class="chip" onclick="setFilter('Data / ML',this)">🤖 Data/ML</button>
+        <button class="chip" onclick="setFilter('DevOps',this)">🛠️ DevOps</button>
+      </div>
+
+      <div id="workersList"></div>
+
+      <div id="selectedWorkerPanel" style="display:none">
+        <div class="hire-section">
+          <div class="hire-title"><i class="ti ti-calendar-plus"></i> Contratar a <span id="hireWorkerName">—</span>
+          </div>
+          <div class="form-row single">
+            <div class="form-group">
+              <label>Descripción del trabajo</label>
+              <textarea id="h-jobdesc" placeholder="Describí el proyecto o tarea que necesitás..."></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Fecha estimada</label>
+              <input type="date" id="h-date">
+            </div>
+            <div class="form-group">
+              <label>Tu nombre</label>
+              <input type="text" id="h-consumer" placeholder="Tu nombre completo">
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="hireWorker()"><i class="ti ti-send"></i> Confirmar
+            contratación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL DATOS COMPARTIDOS -->
+    <div class="panel" id="panel-datos">
+      <div class="section-title"><i class="ti ti-database"></i> Área compartida de datos</div>
+
+      <div class="mutex-box">
+        <div class="mutex-title"><i class="ti ti-lock" style="font-size:14px"></i> Control de concurrencia — región
+          crítica</div>
+        <div class="mutex-row">
+          <div class="mutex-col" style="flex-shrink:0">
+            <div class="mutex-lbl">Estado mutex</div>
+            <div id="lockStatus" class="badge badge-success" style="margin-top:4px">
+              <i class="ti ti-lock-open" style="font-size:11px"></i> Libre
+            </div>
+          </div>
+          <div class="mutex-col" style="flex:1;min-width:140px">
+            <div class="mutex-lbl">Cola de acceso</div>
+            <div class="mutex-queue" id="mutexQueue" style="margin-top:4px">
+              <span style="font-size:11px;color:var(--text3)">Sin procesos en espera</span>
+            </div>
+          </div>
+          <div class="mutex-col" style="flex-shrink:0;min-width:60px">
+            <div class="mutex-lbl">Operaciones</div>
+            <div style="font-size:24px;font-weight:800;color:var(--brand);margin-top:2px" id="opCount">0</div>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div class="mutex-lbl" style="margin-bottom:6px">Log de actividad</div>
+          <div class="op-log" id="opLog"></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-val" id="stat-workers">0</div>
+          <div class="stat-lbl">Desarrolladores</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-jobs">0</div>
+          <div class="stat-lbl">Proyectos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-avg">—</div>
+          <div class="stat-lbl">Calif. promedio</div>
+        </div>
+      </div>
+
+      <div class="section-title"><i class="ti ti-users"></i> Desarrolladores registrados</div>
+      <div id="sharedWorkersList"></div>
+
+      <div class="section-title" style="margin-top:1.5rem"><i class="ti ti-list-details"></i> Historial de proyectos
+      </div>
+      <div id="sharedJobsList"></div>
+
+      <div class="btn-row" style="margin-top:1.5rem">
+        <button class="btn btn-sm" onclick="simulateConcurrency()"><i class="ti ti-cpu"></i> Simular acceso
+          concurrente</button>
+        <button class="btn btn-sm btn-danger" onclick="clearAll()"><i class="ti ti-trash"></i> Limpiar todos los
+          datos</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL CALIFICACIÓN -->
+  <div class="modal-bg" id="ratingModal">
+    <div class="modal">
+      <div class="modal-title">Calificar trabajo completado</div>
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Calificación</label>
+        <div class="star-picker" id="starPicker">
+          <button class="star-btn" onclick="pickStar(1)">★ 1</button>
+          <button class="star-btn" onclick="pickStar(2)">★★ 2</button>
+          <button class="star-btn" onclick="pickStar(3)">★★★ 3</button>
+          <button class="star-btn" onclick="pickStar(4)">★★★★ 4</button>
+          <button class="star-btn selected" onclick="pickStar(5)">★★★★★ 5</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Comentario</label>
+        <textarea id="r-comment" placeholder="Contá tu experiencia con el trabajo..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="closeModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitRating()"><i class="ti ti-star"></i> Guardar
+          calificación</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">
+    <i class="ti ti-check" id="toastIcon" style="font-size:16px"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- -------------------------------------------------------------------------------------------- -->
+
+  
+  <script>
+    // ESTADO GLOBAL
+    const state = {
+      workers: [],
+      jobs: [],
+      currentWorker: null,
+      selectedWorker: null,
+      pendingRating: null,
+      mutex: false,
+      mutexQueue: [],
+      activeFilter: 'todos',
+      opCount: 0,
+      opLog: [],
+      selectedStars: 5,
+    };
+
+    const avatarMap = { 'Frontend': 'av-purple', 'Backend': 'av-teal', 'Full Stack': 'av-blue', 'Mobile': 'av-amber', 'Data / ML': 'av-pink', 'DevOps': 'av-teal', 'QA / Testing': 'av-blue' };
+
+    // PERSISTENCIA
+    function saveState() {
+      try {
+        localStorage.setItem('devtalent_v1', JSON.stringify({
+          workers: state.workers,
+          jobs: state.jobs,
+          opCount: state.opCount,
+        }));
+      } catch (e) { }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('devtalent_v1');
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        state.workers = d.workers || [];
+        state.jobs = d.jobs || [];
+        state.opCount = d.opCount || 0;
+        document.getElementById('opCount').textContent = state.opCount;
+      } catch (e) { }
+    }
+
+    // TABS
+    function switchTab(t) {
+      ['trabajador', 'consumidor', 'datos'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('active', id === t);
+        document.getElementById('panel-' + id).classList.toggle('active', id === t);
+      });
+      if (t === 'consumidor') renderConsumerList();
+      if (t === 'datos') refreshSharedData();
+    }
+
+    // HELPERS
+    function initials(n) {
+      return n.trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+    }
+
+    function starsHTML(r, small = false) {
+      const cls = small ? 'stars-sm' : 'stars';
+      let s = `<span class="${cls}">`;
+      for (let i = 1; i <= 5; i++) s += i <= Math.round(r) ? '★' : '☆';
+      return s + '</span>';
+    }
+
+    function avgRating(wid) {
+      const rated = state.jobs.filter(j => j.workerId === wid && j.rating != null);
+      if (!rated.length) return null;
+      return (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1);
+    }
+
+    function jobCountFor(wid) {
+      return state.jobs.filter(j => j.workerId === wid).length;
+    }
+
+    // REGIÓN CRÍTICA / MUTEX
+    function acquireMutex(type, label, fn) {
+      state.opCount++;
+      document.getElementById('opCount').textContent = state.opCount;
+
+      if (state.mutex) {
+        const qid = 'q' + Date.now() + Math.random();
+        state.mutexQueue.push({ id: qid, label, type });
+        updateMutexUI();
+        logOp('⏳ En cola: ' + label);
+
+        const tryAcquire = () => {
+          if (!state.mutex) {
+            const idx = state.mutexQueue.findIndex(q => q.id === qid);
+            if (idx > -1) state.mutexQueue.splice(idx, 1);
+            state.mutex = true;
+            updateMutexUI();
+            logOp('🔒 Ejecutando: ' + label);
+            try { fn(); } catch (e) { }
+            setTimeout(() => {
+              state.mutex = false;
+              updateMutexUI();
+              logOp('🔓 Liberado: ' + label);
+            }, 180);
+          } else {
+            setTimeout(tryAcquire, 150 + Math.random() * 200);
+          }
+        };
+        setTimeout(tryAcquire, 400 + Math.random() * 500);
+        return;
+      }
+
+      state.mutex = true;
+      updateMutexUI();
+      logOp('🔒 Bloqueando: ' + label);
+
+      setTimeout(() => {
+        try { fn(); } catch (e) { }
+        setTimeout(() => {
+          state.mutex = false;
+          updateMutexUI();
+          logOp('🔓 Liberado: ' + label);
+        }, 180);
+      }, 80);
+    }
+
+    function updateMutexUI() {
+      const ls = document.getElementById('lockStatus');
+      const rd = document.getElementById('regionDot');
+      const rt = document.getElementById('regionText');
+      const que = document.getElementById('mutexQueue');
+
+      if (state.mutex) {
+        ls.className = 'badge badge-danger';
+        ls.innerHTML = '<i class="ti ti-lock" style="font-size:11px"></i> Ocupado';
+        rd.className = 'dot dot-red';
+        rt.textContent = 'Región crítica: bloqueada';
+      } else {
+        ls.className = 'badge badge-success';
+        ls.innerHTML = '<i class="ti ti-lock-open" style="font-size:11px"></i> Libre';
+        rd.className = 'dot dot-green dot-pulse';
+        rt.textContent = 'Región crítica: libre';
+      }
+
+      que.innerHTML = state.mutexQueue.length
+        ? state.mutexQueue.map(q =>
+          `<span class="q-item ${q.type === 'write' ? 'q-write' : 'q-read'}">
+          <i class="ti ti-${q.type === 'write' ? 'pencil' : 'eye'}" style="font-size:10px"></i>
+          ${q.label.substring(0, 20)}
+        </span>`).join('')
+        : '<span style="font-size:11px;color:var(--text3)">Sin procesos en espera</span>';
+
+      if (document.getElementById('panel-datos').classList.contains('active')) {
+        refreshSharedData();
+      }
+    }
+
+    function logOp(msg) {
+      const t = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      state.opLog.unshift(`[${t}] ${msg}`);
+      if (state.opLog.length > 30) state.opLog.pop();
+      const el = document.getElementById('opLog');
+      if (el) el.innerHTML = state.opLog.map(l => `<div>${l}</div>`).join('');
+    }
+
+    // TRABAJADOR
+    function registerWorker() {
+      const name = document.getElementById('w-name').value.trim();
+      const trade = document.getElementById('w-trade').value;
+      const exp = parseInt(document.getElementById('w-exp').value) || 0;
+      const zone = document.getElementById('w-zone').value.trim();
+      const desc = document.getElementById('w-desc').value.trim();
+
+      if (!name || !trade) {
+        showToast('Completá nombre y oficio', 'ti-alert-circle', 'warning');
+        return;
+      }
+
+      const existing = state.workers.find(w => w.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        state.currentWorker = existing;
+        showProfile(existing);
+        showToast('Perfil cargado: ' + name, 'ti-user', 'success');
+        return;
+      }
+
+      const worker = {
+        id: 'w' + Date.now(),
+        name, trade, exp, zone, desc,
+        avatar: avatarMap[trade] || 'av-blue',
+        registered: new Date().toLocaleDateString('es-AR'),
+      };
+
+      acquireMutex('write', 'Registro: ' + name, () => {
+        state.workers.push(worker);
+        state.currentWorker = worker;
+        saveState();
+        showProfile(worker);
+        renderConsumerList();
+        showToast(`¡${name} registrado como ${trade}!`, 'ti-check', 'success');
+      });
+    }
+
+    function showProfile(w) {
+      const avg = avgRating(w.id);
+      const rated = state.jobs.filter(j => j.workerId === w.id && j.rating != null).length;
+
+      document.getElementById('myProfileCard').innerHTML = `
+    <div class="worker-header">
+      <div class="avatar ${w.avatar}">${initials(w.name)}</div>
+      <div class="worker-info">
+        <div class="worker-name">${w.name}</div>
+        <div class="worker-trade">${w.trade} · ${w.exp} año${w.exp !== 1 ? 's' : ''} de exp. · ${w.zone || 'Sin modalidad definida'}</div>
+        <div class="worker-meta">
+          ${avg
+          ? starsHTML(avg) + `<span class="rating-n">${avg} (${rated} calificación${rated !== 1 ? 'es' : ''})</span>`
+          : '<span class="badge badge-info">Sin calificaciones aún</span>'}
+          <span class="badge badge-success"><i class="ti ti-circle-check" style="font-size:10px"></i> Activo</span>
+          <span class="badge badge-accent">${jobCountFor(w.id)} trabajos</span>
+        </div>
+        ${w.desc ? `<p style="font-size:13px;color:var(--text2);margin-top:10px;line-height:1.5">${w.desc}</p>` : ''}
+        <p style="font-size:11px;color:var(--text3);margin-top:8px">Registrado: ${w.registered}</p>
+      </div>
+    </div>`;
+
+      document.getElementById('workerProfile').style.display = 'block';
+      renderMyJobs(w.id);
+    }
+
+    function renderMyJobs(wid) {
+      const jobs = state.jobs.filter(j => j.workerId === wid);
+      const el = document.getElementById('myJobsList');
+
+      if (!jobs.length) {
+        el.innerHTML = '<div class="empty"><i class="ti ti-clipboard"></i>Sin trabajos registrados aún</div>';
+        return;
+      }
+
+      el.innerHTML = [...jobs].reverse().map(j => `
+    <div class="job-item">
+      <div style="flex:1;min-width:0">
+        <div class="job-title">${j.description}</div>
+        <div class="job-meta">${j.consumer ? 'Por: ' + j.consumer + ' · ' : ''}${j.date || ''}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        ${j.rating != null
+          ? starsHTML(j.rating, true) + `<div style="font-size:10px;color:var(--text2);margin-top:3px">${j.comment || ''}</div>`
+          : '<span class="badge badge-warning">Sin calificar</span>'}
+      </div>
+    </div>`).join('');
+    }
+
+    function addSampleWork() {
+      if (!state.currentWorker) {
+        showToast('Primero registrate', 'ti-alert-circle', 'warning');
+        return;
+      }
+      const samples = [
+        'Desarrollo de landing page en React',
+        'API REST con Node.js y PostgreSQL',
+        'App mobile en Flutter para e-commerce',
+        'Pipeline CI/CD con GitHub Actions',
+        'Dashboard analítico con Python y Dash',
+        'Migración a microservicios en AWS',
+        'Testing automatizado con Cypress',
+        'Scraper de datos con Beautiful Soup',
+        'Sistema de autenticación OAuth2',
+        'Rediseño UI con Figma + Tailwind',
+      ];
+      const desc = samples[Math.floor(Math.random() * samples.length)];
+      const job = {
+        id: 'j' + Date.now(),
+        workerId: state.currentWorker.id,
+        description: desc,
+        date: new Date().toLocaleDateString('es-AR'),
+        consumer: 'Cliente demo',
+        rating: Math.floor(Math.random() * 2) + 4,
+        comment: ['Excelente código y documentación', 'Entrega puntual y prolija', 'Muy profesional, lo recomiendo', 'Código limpio y bien estructurado'][Math.floor(Math.random() * 4)],
+      };
+
+      acquireMutex('write', 'Trabajo: ' + desc.substring(0, 20), () => {
+        state.jobs.push(job);
+        saveState();
+        showProfile(state.currentWorker);
+        showToast('Proyecto de ejemplo agregado', 'ti-code-circle', 'success');
+      });
+    }
+
+    // CONSUMIDOR
+    function setFilter(f, btn) {
+      state.activeFilter = f;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderConsumerList();
+    }
+
+    function renderConsumerList() {
+      const el = document.getElementById('workersList');
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+
+      let ws = state.workers.filter(w => {
+        const matchFilter = state.activeFilter === 'todos' || w.trade === state.activeFilter;
+        const matchSearch = !q || w.name.toLowerCase().includes(q) || (w.zone || '').toLowerCase().includes(q);
+        return matchFilter && matchSearch;
+      });
+
+      if (!ws.length) {
+        el.innerHTML = '<div class="empty"><i class="ti ti-user-search"></i>No hay desarrolladores que coincidan<br><span style="font-size:12px;margin-top:8px;display:block">Registrate en la pestaña "Desarrollador"</span></div>';
+        return;
+      }
+
+      ws.sort((a, b) => (parseFloat(avgRating(b.id)) || 0) - (parseFloat(avgRating(a.id)) || 0));
+
+      el.innerHTML = ws.map(w => {
+        const avg = avgRating(w.id);
+        const rated = state.jobs.filter(j => j.workerId === w.id && j.rating != null).length;
+        const jcount = jobCountFor(w.id);
+        const isSel = state.selectedWorker?.id === w.id;
+
+        return `
+      <div class="worker-card${isSel ? ' selected' : ''}" onclick="selectWorker('${w.id}')">
+        <div class="worker-header">
+          <div class="avatar ${w.avatar}">${initials(w.name)}</div>
+          <div class="worker-info">
+            <div class="worker-name">${w.name}</div>
+            <div class="worker-trade">${w.trade} · ${w.exp} años · ${w.zone || 'Sin modalidad'}</div>
+            <div class="worker-meta">
+              ${avg
+            ? starsHTML(avg, true) + `<span class="rating-n">${avg} (${rated})</span>`
+            : '<span class="badge badge-info" style="font-size:10px">Nuevo</span>'}
+              <span class="badge badge-accent">${jcount} trabajo${jcount !== 1 ? 's' : ''}</span>
+              <span class="badge badge-success"><i class="ti ti-circle-check" style="font-size:10px"></i> Disponible</span>
+            </div>
+          </div>
+        </div>
+        ${w.desc ? `<p style="font-size:12px;color:var(--text2);margin-top:10px;padding-left:66px;line-height:1.4">${w.desc.substring(0, 100)}${w.desc.length > 100 ? '…' : ''}</p>` : ''}
+      </div>`;
+      }).join('');
+    }
+
+    function selectWorker(wid) {
+      const w = state.workers.find(x => x.id === wid);
+      if (!w) return;
+      state.selectedWorker = w;
+      document.getElementById('hireWorkerName').textContent = w.name;
+      document.getElementById('selectedWorkerPanel').style.display = 'block';
+      renderConsumerList();
+      document.getElementById('selectedWorkerPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function hireWorker() {
+      const desc = document.getElementById('h-jobdesc').value.trim();
+      const date = document.getElementById('h-date').value;
+      const consumer = document.getElementById('h-consumer').value.trim();
+
+      if (!state.selectedWorker) { showToast('Seleccioná un trabajador primero', 'ti-alert-circle', 'warning'); return; }
+      if (!desc || !consumer) { showToast('Completá todos los campos', 'ti-alert-circle', 'warning'); return; }
+
+      const job = {
+        id: 'j' + Date.now(),
+        workerId: state.selectedWorker.id,
+        description: desc,
+        date: date || new Date().toLocaleDateString('es-AR'),
+        consumer,
+        rating: null,
+        comment: null,
+      };
+
+      acquireMutex('write', 'Contratación: ' + consumer, () => {
+        state.jobs.push(job);
+        saveState();
+        state.pendingRating = job;
+        const wName = state.selectedWorker.name;
+        document.getElementById('h-jobdesc').value = '';
+        document.getElementById('h-consumer').value = '';
+        showToast(`¡${wName} contratado/a correctamente!`, 'ti-check', 'success');
+        setTimeout(openRatingModal, 1300);
+      });
+    }
+
+    // CALIFICACIÓN
+    function openRatingModal() {
+      document.getElementById('ratingModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('ratingModal').classList.remove('show');
+      state.pendingRating = null;
+    }
+
+    function pickStar(n) {
+      state.selectedStars = n;
+      document.querySelectorAll('.star-btn').forEach((b, i) => {
+        b.classList.toggle('selected', i < n);
+      });
+    }
+
+    function submitRating() {
+      if (!state.pendingRating) return;
+      const comment = document.getElementById('r-comment').value.trim() || 'Sin comentario';
+
+      acquireMutex('write', 'Calificación', () => {
+        const job = state.jobs.find(j => j.id === state.pendingRating.id);
+        if (job) { job.rating = state.selectedStars; job.comment = comment; }
+        saveState();
+        closeModal();
+        document.getElementById('r-comment').value = '';
+        showToast(`Calificación guardada: ${state.selectedStars} ★`, 'ti-star', 'success');
+        if (state.currentWorker) showProfile(state.currentWorker);
+        renderConsumerList();
+      });
+    }
+
+    // ÁREA COMPARTIDA
+    function refreshSharedData() {
+      document.getElementById('stat-workers').textContent = state.workers.length;
+      document.getElementById('stat-jobs').textContent = state.jobs.length;
+      const rated = state.jobs.filter(j => j.rating != null);
+      const avg = rated.length
+        ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1)
+        : '—';
+      document.getElementById('stat-avg').textContent = avg === '—' ? '—' : avg + ' ★';
+
+      const wEl = document.getElementById('sharedWorkersList');
+      if (!state.workers.length) {
+        wEl.innerHTML = '<div class="empty"><i class="ti ti-users"></i>Sin trabajadores registrados</div>';
+      } else {
+        wEl.innerHTML = '<div class="jobs-list">' + state.workers.map(w => {
+          const avg = avgRating(w.id);
+          return `
+        <div class="job-item">
+          <div style="flex:1;min-width:0">
+            <div class="job-title">${w.name} · <span style="color:var(--text2);font-weight:400">${w.trade}</span></div>
+            <div class="job-meta">${w.zone || '—'} · ${w.exp} años · ${jobCountFor(w.id)} trabajo${jobCountFor(w.id) !== 1 ? 's' : ''} · Registrado: ${w.registered}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            ${avg
+              ? starsHTML(avg, true) + `<span class="rating-n" style="margin-left:6px">${avg}</span>`
+              : '<span class="badge badge-info" style="font-size:10px">Nuevo</span>'}
+          </div>
+        </div>`;
+        }).join('') + '</div>';
+      }
+
+      const jEl = document.getElementById('sharedJobsList');
+      if (!state.jobs.length) {
+        jEl.innerHTML = '<div class="empty"><i class="ti ti-clipboard"></i>Sin trabajos registrados</div>';
+      } else {
+        jEl.innerHTML = '<div class="jobs-list">' + [...state.jobs].reverse().slice(0, 15).map(j => {
+          const w = state.workers.find(x => x.id === j.workerId);
+          return `
+        <div class="job-item">
+          <div style="flex:1;min-width:0">
+            <div class="job-title">${j.description}</div>
+            <div class="job-meta">${w ? w.name + ' · ' : ''}${j.consumer ? 'Por: ' + j.consumer + ' · ' : ''}${j.date || ''}</div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            ${j.rating != null
+              ? starsHTML(j.rating, true)
+              : '<span class="badge badge-warning" style="font-size:10px">Sin calificar</span>'}
+          </div>
+        </div>`;
+        }).join('') + '</div>';
+      }
+    }
+
+    // SIMULACIÓN CONCURRENCIA
+    function simulateConcurrency() {
+      const ops = [
+        () => { logOp('👁 Lector 1: consultando lista de desarrolladores'); },
+        () => acquireMutex('write', 'Actualiz. interna', () => {
+          if (state.jobs.length) saveState();
+        }),
+        () => { logOp('👁 Lector 2: buscando desarrolladores Frontend'); },
+        () => acquireMutex('write', 'Nuevo registro demo', () => { }),
+        () => { logOp('👁 Lector 3: revisando historial de proyectos'); },
+        () => acquireMutex('write', 'Calificación demo', () => { }),
+      ];
+      ops.forEach((op, i) => setTimeout(op, i * 180));
+      showToast('Simulando 6 procesos concurrentes', 'ti-cpu', 'success');
+      setTimeout(refreshSharedData, 2500);
+    }
+
+    // LIMPIAR DATOS
+    function clearAll() {
+      if (!confirm('¿Seguro que querés eliminar todos los datos?')) return;
+      state.workers = []; state.jobs = [];
+      state.currentWorker = null; state.selectedWorker = null;
+      state.opCount = 0; state.opLog = [];
+      document.getElementById('opCount').textContent = '0';
+      document.getElementById('opLog').innerHTML = '';
+      saveState();
+      document.getElementById('workerProfile').style.display = 'none';
+      document.getElementById('selectedWorkerPanel').style.display = 'none';
+      renderConsumerList();
+      refreshSharedData();
+      showToast('Datos eliminados', 'ti-trash', 'success');
+    }
+
+    // TOAST
+    let toastTimer;
+    function showToast(msg, icon, type) {
+      const t = document.getElementById('toast');
+      const ti = document.getElementById('toastIcon');
+      const tm = document.getElementById('toastMsg');
+      tm.textContent = msg;
+      ti.className = icon + ' ' + icon;
+      const colors = { success: '#10B981', warning: '#F59E0B', danger: '#EF4444' };
+      t.style.borderLeftColor = colors[type] || colors.success;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // INICIALIZACIÓN
+    loadState();
+    renderConsumerList();
+  </script>
+</body>
+
+</html>
